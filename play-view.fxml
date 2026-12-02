@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="650.0" prefHeight="500.0"
+            style="-fx-background-color: #f4f6f9;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+    </padding>
+
+    <top>
+        <VBox spacing="8.0">
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Label text="Kérdés: 2 / 10" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Hátralévő idő: 11 mp" style="-fx-font-size: 14px; -fx-text-fill: #e67e22; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Pontszám: 450" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+            </HBox>
+            <ProgressBar progress="0.73" maxWidth="Infinity" prefHeight="10.0"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="10.0"
+              style="-fx-background-color: white; -fx-border-color: #dcdde1; -fx-border-radius: 8; -fx-background-radius: 8;">
+            <BorderPane.margin>
+                <Insets top="20.0" bottom="20.0"/>
+            </BorderPane.margin>
+            <padding>
+                <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
+            </padding>
+            <Label text="Kategória: Történelem" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <Label text="Melyik évben süllyedt el a Titanic?" wrapText="true" textAlignment="CENTER"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <GridPane hgap="15.0" vgap="15.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0"/>
+                <ColumnConstraints percentWidth="50.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints prefHeight="55.0"/>
+                <RowConstraints prefHeight="55.0"/>
+            </rowConstraints>
+
+            <Button text="A) 1910" maxWidth="Infinity" maxHeight="Infinity"
+                    style="-fx-font-size: 15px; -fx-background-color: white; -fx-border-color: #bdc3c7;"/>
+            <Button text="B) 1912" maxWidth="Infinity" maxHeight="Infinity" GridPane.columnIndex="1"
+                    style="-fx-font-size: 15px; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="C) 1914" maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="1"
+                    style="-fx-font-size: 15px; -fx-background-color: white; -fx-border-color: #bdc3c7;"/>
+            <Button text="D) 1920" maxWidth="Infinity" maxHeight="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                    style="-fx-font-size: 15px; -fx-background-color: white; -fx-border-color: #bdc3c7;"/>
+        </GridPane>
+    </bottom>
+</BorderPane>
