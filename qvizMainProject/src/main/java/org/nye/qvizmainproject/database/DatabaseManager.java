@@ -10,7 +10,6 @@ import java.util.List;
 
 public class DatabaseManager {
 
-    // Kérdések lekérése kategória alapján (GameEngine-nek)
     public List<Question> getQuestionsByCategory(String categoryName) {
         List<Question> questions = new ArrayList<>();
         String sql = "SELECT q.*, c.name AS cat_name FROM questions q " +
@@ -43,7 +42,6 @@ public class DatabaseManager {
         return questions;
     }
 
-    // Új kérdés beszúrása (AdminController-nek)
     public void insertQuestion(int categoryId, String text, List<String> answers, int correctIndex) {
         String sql = "INSERT INTO questions (category_id, question_text, answer_a, answer_b, answer_c, answer_d, correct_index) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -62,7 +60,6 @@ public class DatabaseManager {
         }
     }
 
-    // Kérdés törlése ID alapján (AdminController-nek)
     public void deleteQuestionById(int id) {
         String sql = "DELETE FROM questions WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -74,7 +71,6 @@ public class DatabaseManager {
         }
     }
 
-    // Új kategória létrehozása (AdminController-nek)
     public void insertCategory(String name) {
         String sql = "INSERT INTO categories (name) VALUES (?)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -86,7 +82,6 @@ public class DatabaseManager {
         }
     }
 
-    // Összes kategória neve (Adminnak és főmenünek)
     public List<String> getAllCategories() {
         List<String> categories = new ArrayList<>();
         String sql = "SELECT name FROM categories";
@@ -101,4 +96,39 @@ public class DatabaseManager {
         }
         return categories;
     }
+}
+
+public void saveGameRecord(int profileId, Integer categoryId, int score, String timerMode, int durationSeconds) {
+    String sql = "INSERT INTO game_records (profile_id, category_id, score, timer_mode, duration_seconds) " +
+                 "VALUES (?, ?, ?, ?, ?)";
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, profileId);
+        if (categoryId != null) {
+            stmt.setInt(2, categoryId);
+        } else {
+            stmt.setNull(2, Types.INTEGER);
+        }
+        stmt.setInt(3, score);
+        stmt.setString(4, timerMode);
+        stmt.setInt(5, durationSeconds);
+        stmt.executeUpdate();
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
+public int getHighScore(int profileId) {
+    String sql = "SELECT COALESCE(MAX(score), 0) AS best_score FROM game_records WHERE profile_id = ?";
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, profileId);
+        ResultSet rs = stmt.executeQuery();
+        if (rs.next()) {
+            return rs.getInt("best_score");
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+    return 0;
 }
