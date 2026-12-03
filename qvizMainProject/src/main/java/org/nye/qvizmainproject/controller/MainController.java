@@ -12,6 +12,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 import org.nye.qvizmainproject.database.DatabaseManager;
+import org.nye.qvizmainproject.logic.ThemeManager;
 
 import java.io.IOException;
 import java.net.URL;
@@ -71,8 +72,10 @@ public class MainController {
             playController.startSession(null, selectedCategory);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, 650, 500);
+            ThemeManager.applyTheme(scene);
             stage.setTitle("QVIZ – Játéktér");
-            stage.setScene(new Scene(root, 650, 500));
+            stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -82,12 +85,12 @@ public class MainController {
 
     @FXML
     private void handleOpenLeaderboard(ActionEvent event) {
-        showInfo("Toplista", "A toplista nézet még nincs bekötve.");
+        switchView(event, "leaderboard-view.fxml", "QVIZ – Toplista", 650, 500);
     }
 
     @FXML
     private void handleOpenSettings(ActionEvent event) {
-        showInfo("Beállítások", "A beállítások nézet még nincs bekötve.");
+        switchView(event, "settings-view.fxml", "QVIZ – Beállítások", 600, 500);
     }
 
     @FXML
@@ -104,8 +107,10 @@ public class MainController {
             }
             Parent root = FXMLLoader.load(resource);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, width, height);
+            ThemeManager.applyTheme(scene);
             stage.setTitle(title);
-            stage.setScene(new Scene(root, width, height));
+            stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

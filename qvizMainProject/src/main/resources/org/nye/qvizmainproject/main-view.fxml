@@ -7,15 +7,14 @@
 <?import java.lang.String?>
 
 <VBox alignment="CENTER" spacing="18.0" prefWidth="600.0" prefHeight="500.0"
-      style="-fx-background-color: #f4f6f9;"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.nye.qvizmainproject.controller.MainController">
     <padding>
         <Insets top="30.0" right="50.0" bottom="30.0" left="50.0"/>
     </padding>
 
-    <Label text="QVIZ" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
-    <Label text="Adatvezérelt Kvízalkalmazás" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+    <Label text="QVIZ" style="-fx-font-size: 36px; -fx-font-weight: bold;"/>
+    <Label text="Adatvezérelt Kvízalkalmazás" style="-fx-font-size: 14px;"/>
 
     <VBox spacing="10.0" maxWidth="320.0">
         <Label text="Aktív profil:" style="-fx-font-weight: bold;"/>

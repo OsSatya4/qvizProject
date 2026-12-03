@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.nye.qvizmainproject.logic.ThemeManager;
 
 import java.io.IOException;
 import java.net.URL;
@@ -26,6 +27,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlLocation);
         Scene scene = new Scene(fxmlLoader.load(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
+        ThemeManager.applyTheme(scene);
 
         stage.setTitle(APP_TITLE);
         stage.setMinWidth(MIN_WIDTH);

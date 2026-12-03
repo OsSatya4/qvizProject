@@ -1,23 +1,22 @@
 package org.nye.qvizmainproject.controller;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import org.nye.qvizmainproject.database.DatabaseManager;
-import org.nye.qvizmainproject.model.Question;
-
-import java.util.Arrays;
-import java.util.List;
-
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import org.nye.qvizmainproject.database.DatabaseManager;
+import org.nye.qvizmainproject.logic.ThemeManager;
+import org.nye.qvizmainproject.model.Question;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Arrays;
+import java.util.List;
 
 public class AdminController {
     private final DatabaseManager dbManager = new DatabaseManager();
@@ -117,8 +116,10 @@ public class AdminController {
             }
             Parent root = FXMLLoader.load(resource);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, 680, 540);
+            ThemeManager.applyTheme(scene);
             stage.setTitle("QVIZ");
-            stage.setScene(new Scene(root, 680, 540));
+            stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

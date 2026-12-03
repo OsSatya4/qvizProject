@@ -13,6 +13,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.nye.qvizmainproject.logic.GameEngine;
+import org.nye.qvizmainproject.logic.ThemeManager;
 import org.nye.qvizmainproject.model.Profile;
 import org.nye.qvizmainproject.model.Question;
 
@@ -23,7 +24,7 @@ import java.util.List;
 public class PlayController {
 
     private static final String DEFAULT_BUTTON_STYLE =
-            "-fx-font-size: 15px; -fx-background-color: white; -fx-border-color: #bdc3c7;";
+            "-fx-font-size: 15px; -fx-border-color: #bdc3c7;";
     private static final String CORRECT_BUTTON_STYLE =
             "-fx-font-size: 15px; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;";
     private static final String WRONG_BUTTON_STYLE =
@@ -252,8 +253,10 @@ public class PlayController {
             }
             Parent root = FXMLLoader.load(resource);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, 680, 540);
+            ThemeManager.applyTheme(scene);
             stage.setTitle("QVIZ");
-            stage.setScene(new Scene(root, 680, 540));
+            stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
