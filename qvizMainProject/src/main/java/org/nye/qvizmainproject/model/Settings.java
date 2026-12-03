@@ -1,23 +1,25 @@
 package org.nye.qvizmainproject.model;
 
+import java.util.Objects;
+
 public class Settings {
-    private String difficulty; // pl. "EASY", "MEDIUM", "HARD"
+    public static final String DIFFICULTY_EASY = "EASY";
+    public static final String DIFFICULTY_MEDIUM = "MEDIUM";
+    public static final String DIFFICULTY_HARD = "HARD";
+
+    private String difficulty;
     private int numberOfQuestions;
-    private double soundVolume; // 0.0 - 1.0 közötti érték
+    private double soundVolume;
     private boolean darkModeEnabled;
 
     public Settings() {
-        // Alapértelmezett beállítások
-        this.difficulty = "MEDIUM";
-        this.numberOfQuestions = 10;
-        this.soundVolume = 0.8;
-        this.darkModeEnabled = false;
+        this(DIFFICULTY_MEDIUM, 10, 0.8, false);
     }
 
     public Settings(String difficulty, int numberOfQuestions, double soundVolume, boolean darkModeEnabled) {
-        this.difficulty = difficulty;
-        this.numberOfQuestions = numberOfQuestions;
-        this.soundVolume = soundVolume;
+        setDifficulty(difficulty);
+        setNumberOfQuestions(numberOfQuestions);
+        setSoundVolume(soundVolume);
         this.darkModeEnabled = darkModeEnabled;
     }
 
@@ -26,7 +28,11 @@ public class Settings {
     }
 
     public void setDifficulty(String difficulty) {
-        this.difficulty = difficulty;
+        if (difficulty == null || difficulty.isBlank()) {
+            this.difficulty = DIFFICULTY_MEDIUM;
+            return;
+        }
+        this.difficulty = difficulty.trim().toUpperCase();
     }
 
     public int getNumberOfQuestions() {
@@ -34,7 +40,7 @@ public class Settings {
     }
 
     public void setNumberOfQuestions(int numberOfQuestions) {
-        this.numberOfQuestions = numberOfQuestions;
+        this.numberOfQuestions = Math.max(1, numberOfQuestions);
     }
 
     public double getSoundVolume() {
@@ -51,6 +57,21 @@ public class Settings {
 
     public void setDarkModeEnabled(boolean darkModeEnabled) {
         this.darkModeEnabled = darkModeEnabled;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Settings settings)) return false;
+        return numberOfQuestions == settings.numberOfQuestions
+                && Double.compare(settings.soundVolume, soundVolume) == 0
+                && darkModeEnabled == settings.darkModeEnabled
+                && Objects.equals(difficulty, settings.difficulty);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(difficulty, numberOfQuestions, soundVolume, darkModeEnabled);
     }
 
     @Override

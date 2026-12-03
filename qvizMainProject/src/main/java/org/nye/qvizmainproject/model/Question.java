@@ -1,25 +1,31 @@
 package org.nye.qvizmainproject.model;
 
 import java.util.List;
+import java.util.Objects;
 
-//Juhász Ferenc Dániel
 public class Question {
     private int id;
+    private int categoryId;
     private String category;
     private String questionText;
     private List<String> answers;
     private int correctAnswerIndex;
 
-    public boolean checkAnswer(int index) {
-        return this.correctAnswerIndex == index;
-    }
-
-    public Question(int id, String category, String questionTest, List<String> answers, int correctAnswerIndex) {
+    public Question(int id, int categoryId, String category, String questionText, List<String> answers, int correctAnswerIndex) {
         this.id = id;
+        this.categoryId = categoryId;
         this.category = category;
-        this.questionText = questionTest;
+        this.questionText = questionText;
         this.answers = answers;
         this.correctAnswerIndex = correctAnswerIndex;
+    }
+
+    public Question(int id, String category, String questionText, List<String> answers, int correctAnswerIndex) {
+        this(id, 0, category, questionText, answers, correctAnswerIndex);
+    }
+
+    public boolean checkAnswer(int index) {
+        return index >= 0 && index == this.correctAnswerIndex;
     }
 
     public int getId() {
@@ -30,6 +36,14 @@ public class Question {
         this.id = id;
     }
 
+    public int getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
+    }
+
     public String getCategory() {
         return category;
     }
@@ -38,12 +52,12 @@ public class Question {
         this.category = category;
     }
 
-    public String getQuestionTest() {
+    public String getQuestionText() {
         return questionText;
     }
 
-    public void setQuestionTest(String questionTest) {
-        this.questionText = questionTest;
+    public void setQuestionText(String questionText) {
+        this.questionText = questionText;
     }
 
     public List<String> getAnswers() {
@@ -60,5 +74,17 @@ public class Question {
 
     public void setCorrectAnswerIndex(int correctAnswerIndex) {
         this.correctAnswerIndex = correctAnswerIndex;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Question question)) return false;
+        return id == question.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }

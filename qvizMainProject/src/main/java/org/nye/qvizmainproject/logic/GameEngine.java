@@ -3,32 +3,28 @@ package org.nye.qvizmainproject.logic;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
-import org.nye.qvizmainproject.database.DatabaseConnection;
 import org.nye.qvizmainproject.database.DatabaseManager;
 import org.nye.qvizmainproject.model.Profile;
 import org.nye.qvizmainproject.model.Question;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.IntConsumer;
 
-//Varga Dárius
 public class GameEngine {
 
     public static final String MIXED_CATEGORY = "Vegyes";
     public static final int MAX_QUESTIONS = 20;
     public static final int DEFAULT_TIME_LIMIT = 15;
+    public static final String DEFAULT_TIMER_MODE = "STANDARD";
 
     private Profile currentProfile;
     private List<Question> activeQuestions;
     private int timer;
     private int currentScore;
     private final DatabaseManager dbManager;
-    private int timeLimit =  DEFAULT_TIME_LIMIT;
+    private int timeLimit = DEFAULT_TIME_LIMIT;
     private int currentIndex = -1;
     private Question currentQuestion;
     private boolean answered;
@@ -50,7 +46,7 @@ public class GameEngine {
         this.activeQuestions = new ArrayList<>();
     }
 
-    public void StartGame(String category) {
+    public void startGame(String category) {
         stopTimer();
 
         List<Question> pool;
@@ -71,6 +67,10 @@ public class GameEngine {
         lastAnswerCorrect = false;
         gameOver = activeQuestions.isEmpty();
         timer = timeLimit;
+    }
+
+    public void StartGame(String category) {
+        startGame(category);
     }
 
     public Question nextQuestion() {
@@ -96,7 +96,7 @@ public class GameEngine {
         stopTimer();
         answered = true;
 
-        lastAnswerCorrect = index >= 0 && currentQuestion.checkAnswer(index);
+        lastAnswerCorrect = currentQuestion.checkAnswer(index);
         if (lastAnswerCorrect) {
             correctAnswers++;
         }
@@ -112,18 +112,13 @@ public class GameEngine {
             return false;
         }
         currentProfile.updateScore(currentScore);
-
-        String sql = "UPDATE profiles SET previous_score = ?, high_score = GREATEST(high_score, ?) WHERE username = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql)) {
-            statement.setInt(1, currentScore);
-            statement.setInt(2, currentScore);
-            statement.setString(3, currentProfile.getUsername());
-            return statement.executeUpdate() > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
+        if (currentProfile.getId() <= 0) {
             return false;
         }
+        Integer categoryId = currentQuestion != null && currentQuestion.getCategoryId() > 0
+                ? currentQuestion.getCategoryId()
+                : null;
+        return dbManager.saveGameRecord(currentProfile.getId(), categoryId, currentScore, DEFAULT_TIMER_MODE, timeLimit);
     }
 
     private void startTimer() {
@@ -182,22 +177,71 @@ public class GameEngine {
         return all;
     }
 
-    public Profile getCurrentProfile() {return currentProfile;}
-    public void setCurrentProfile(Profile currentProfile) {this.currentProfile = currentProfile;}
-    public List<Question> getActiveQuestions() {return Collections.unmodifiableList(activeQuestions);}
-    public Question getCurrentQuestion() {return currentQuestion;}
-    public int getTimer() {return timer;}
-    public int getTimeLimit() {return timeLimit;}
-    public void setTimeLimit(int seconds) {this.timeLimit = Math.max(seconds, 1);}
-    public int getCurrentScore() {return currentScore;}
-    public int getCorrectAnswers() {return correctAnswers;}
-    public boolean wasLastAnswerCorrect() {return lastAnswerCorrect;}
-    public boolean isAnswered() {return answered;}
-    public boolean isGameOver() {return gameOver;}
-    public int getQuestionNumber() {return currentIndex + 1;}
-    public int getTotalQuestions() {return activeQuestions.size();}
-    public void setOnTick(IntConsumer onTick) {this.onTick = onTick;}
-    public void setOnTimeUp(Runnable onTimeUp) {this.onTimeUp = onTimeUp;}
-    public void setOnGameOver(Runnable onGameOver) {this.onGameOver = onGameOver;}
+    public Profile getCurrentProfile() {
+        return currentProfile;
+    }
 
+    public void setCurrentProfile(Profile currentProfile) {
+        this.currentProfile = currentProfile;
+    }
+
+    public List<Question> getActiveQuestions() {
+        return Collections.unmodifiableList(activeQuestions);
+    }
+
+    public Question getCurrentQuestion() {
+        return currentQuestion;
+    }
+
+    public int getTimer() {
+        return timer;
+    }
+
+    public int getTimeLimit() {
+        return timeLimit;
+    }
+
+    public void setTimeLimit(int seconds) {
+        this.timeLimit = Math.max(seconds, 1);
+    }
+
+    public int getCurrentScore() {
+        return currentScore;
+    }
+
+    public int getCorrectAnswers() {
+        return correctAnswers;
+    }
+
+    public boolean wasLastAnswerCorrect() {
+        return lastAnswerCorrect;
+    }
+
+    public boolean isAnswered() {
+        return answered;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public int getQuestionNumber() {
+        return currentIndex + 1;
+    }
+
+    public int getTotalQuestions() {
+        return activeQuestions.size();
+    }
+
+    public void setOnTick(IntConsumer onTick) {
+        this.onTick = onTick;
+    }
+
+    public void setOnTimeUp(Runnable onTimeUp) {
+        this.onTimeUp = onTimeUp;
+    }
+
+    public void setOnGameOver(Runnable onGameOver) {
+        this.onGameOver = onGameOver;
+    }
 }

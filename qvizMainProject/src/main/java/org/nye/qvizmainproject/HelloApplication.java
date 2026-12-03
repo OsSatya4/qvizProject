@@ -6,13 +6,30 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class HelloApplication extends Application {
+
+    private static final String MAIN_VIEW_FXML = "main-view.fxml";
+    private static final String APP_TITLE = "QVIZ";
+    private static final double DEFAULT_WIDTH = 680.0;
+    private static final double DEFAULT_HEIGHT = 540.0;
+    private static final double MIN_WIDTH = 520.0;
+    private static final double MIN_HEIGHT = 420.0;
+
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        URL fxmlLocation = HelloApplication.class.getResource(MAIN_VIEW_FXML);
+        if (fxmlLocation == null) {
+            throw new IOException("Nem található az FXML fájl: " + MAIN_VIEW_FXML);
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(fxmlLocation);
+        Scene scene = new Scene(fxmlLoader.load(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
+
+        stage.setTitle(APP_TITLE);
+        stage.setMinWidth(MIN_WIDTH);
+        stage.setMinHeight(MIN_HEIGHT);
         stage.setScene(scene);
         stage.show();
     }
