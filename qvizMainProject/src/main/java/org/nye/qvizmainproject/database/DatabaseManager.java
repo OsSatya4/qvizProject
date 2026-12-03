@@ -96,39 +96,40 @@ public class DatabaseManager {
         }
         return categories;
     }
-}
 
-public void saveGameRecord(int profileId, Integer categoryId, int score, String timerMode, int durationSeconds) {
-    String sql = "INSERT INTO game_records (profile_id, category_id, score, timer_mode, duration_seconds) " +
-                 "VALUES (?, ?, ?, ?, ?)";
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setInt(1, profileId);
-        if (categoryId != null) {
-            stmt.setInt(2, categoryId);
-        } else {
-            stmt.setNull(2, Types.INTEGER);
-        }
-        stmt.setInt(3, score);
-        stmt.setString(4, timerMode);
-        stmt.setInt(5, durationSeconds);
-        stmt.executeUpdate();
-    } catch (SQLException e) {
-        e.printStackTrace();
-    }
-}
 
-public int getHighScore(int profileId) {
-    String sql = "SELECT COALESCE(MAX(score), 0) AS best_score FROM game_records WHERE profile_id = ?";
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setInt(1, profileId);
-        ResultSet rs = stmt.executeQuery();
-        if (rs.next()) {
-            return rs.getInt("best_score");
+    public void saveGameRecord(int profileId, Integer categoryId, int score, String timerMode, int durationSeconds) {
+        String sql = "INSERT INTO game_records (profile_id, category_id, score, timer_mode, duration_seconds) " +
+                "VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, profileId);
+            if (categoryId != null) {
+                stmt.setInt(2, categoryId);
+            } else {
+                stmt.setNull(2, Types.INTEGER);
+            }
+            stmt.setInt(3, score);
+            stmt.setString(4, timerMode);
+            stmt.setInt(5, durationSeconds);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-    } catch (SQLException e) {
-        e.printStackTrace();
     }
-    return 0;
+
+    public int getHighScore(int profileId) {
+        String sql = "SELECT COALESCE(MAX(score), 0) AS best_score FROM game_records WHERE profile_id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, profileId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("best_score");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }
