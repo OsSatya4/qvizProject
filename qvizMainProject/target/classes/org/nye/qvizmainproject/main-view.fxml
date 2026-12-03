@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<VBox alignment="CENTER" spacing="18.0" prefWidth="600.0" prefHeight="500.0"
+      style="-fx-background-color: #f4f6f9;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.nye.qvizmainproject.controller.MainController">
+    <padding>
+        <Insets top="30.0" right="50.0" bottom="30.0" left="50.0"/>
+    </padding>
+
+    <Label text="QVIZ" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="Adatvezérelt Kvízalkalmazás" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+
+    <VBox spacing="10.0" maxWidth="320.0">
+        <Label text="Aktív profil:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="profileComboBox" prefWidth="320.0" value="teszt_jatekos (Highscore: 1450)">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="teszt_jatekos (Highscore: 1450)"/>
+                    <String fx:value="admin (Adminisztrátor)"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Kategória választása:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="categoryComboBox" prefWidth="320.0" value="Összes kategória">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Összes kategória"/>
+                    <String fx:value="Történelem"/>
+                    <String fx:value="Informatika"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+    </VBox>
+
+    <VBox spacing="10.0" maxWidth="320.0">
+        <Button text="Játék indítása" onAction="#handleStartGame" prefWidth="320.0" prefHeight="40.0"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+        <Button text="Toplista megtekintése" onAction="#handleOpenLeaderboard" prefWidth="320.0" prefHeight="35.0"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+        <Button text="Beállítások" onAction="#handleOpenSettings" prefWidth="320.0" prefHeight="35.0"/>
+        <Button text="Adminisztrátori felület" onAction="#handleOpenAdmin" prefWidth="320.0" prefHeight="35.0"
+                style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+    </VBox>
+</VBox>

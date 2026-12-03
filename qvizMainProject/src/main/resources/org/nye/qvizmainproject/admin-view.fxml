@@ -58,6 +58,10 @@
         <Button text="Törlés" onAction="#handleDeleteQuestion" style="-fx-background-color: #d9534f; -fx-text-fill: white;"/>
     </HBox>
 
+    <!-- Vissza a főmenübe -->
+    <Button text="Vissza a főmenübe" onAction="#handleBackToMain" maxWidth="Infinity"
+            style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+
     <!-- Visszajelzés a felhasználónak -->
     <Label fx:id="statusLabel" text="" style="-fx-text-fill: green; -fx-font-weight: bold;"/>
 </VBox>

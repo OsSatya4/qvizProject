@@ -9,6 +9,16 @@ import org.nye.qvizmainproject.model.Question;
 import java.util.Arrays;
 import java.util.List;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
 public class AdminController {
     private final DatabaseManager dbManager = new DatabaseManager();
 
@@ -94,6 +104,25 @@ public class AdminController {
             }
         } catch (NumberFormatException e) {
             statusLabel.setText("Hiba: Érvényes számot adj meg ID-ként!");
+        }
+    }
+
+    @FXML
+    private void handleBackToMain(ActionEvent event) {
+        try {
+            URL resource = getClass().getResource("/org/nye/qvizmainproject/main-view.fxml");
+            if (resource == null) {
+                statusLabel.setText("Hiba: Nem található a main-view.fxml fájl!");
+                return;
+            }
+            Parent root = FXMLLoader.load(resource);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setTitle("QVIZ");
+            stage.setScene(new Scene(root, 680, 540));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            statusLabel.setText("Hiba: Nem sikerült visszatérni a főmenübe!");
         }
     }
 
