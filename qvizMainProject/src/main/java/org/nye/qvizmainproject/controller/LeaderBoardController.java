@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import org.nye.qvizmainproject.database.DatabaseConnection;
 import org.nye.qvizmainproject.logic.ThemeManager;
 
+
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
@@ -25,11 +26,16 @@ import java.util.List;
 public class LeaderBoardController {
 
     private static final String LEADERBOARD_SQL =
-            "SELECT p.username, MAX(gr.score) AS best_score " +
+            "SELECT COALESCE(p.username, CONCAT('Profil #', gr.profile_id)) AS player_name, " +
+                    "COALESCE(c.name, 'Vegyes') AS category_name, " +
+                    "gr.score, " +
+                    "gr.duration_seconds, " +
+                    "gr.played_at " +
                     "FROM game_records gr " +
                     "LEFT JOIN profiles p ON gr.profile_id = p.id " +
-                    "GROUP BY gr.profile_id, p.username " +
-                    "ORDER BY best_score DESC LIMIT 10";
+                    "LEFT JOIN categories c ON gr.category_id = c.id " +
+                    "ORDER BY gr.score DESC, gr.played_at DESC " +
+                    "LIMIT 20";
 
     @FXML
     private ListView<String> leaderboardListView;
@@ -55,19 +61,23 @@ public class LeaderBoardController {
 
             int rank = 1;
             while (rs.next()) {
-                String username = rs.getString("username");
-                if (username == null || username.isBlank()) {
-                    username = "Játékos #" + rank;
-                }
-                int bestScore = rs.getInt("best_score");
-                rows.add(rank + ". " + username + " – " + bestScore + " pont");
+                String player = rs.getString("player_name");
+                String category = rs.getString("category_name");
+                int score = rs.getInt("score");
+                int durationSeconds = rs.getInt("duration_seconds");
+                String playedAt = rs.getString("played_at");
+
+                rows.add(String.format(
+                        "%d. %s – %d pont | %s (%d mp) [%s]",
+                        rank, player, score, category, durationSeconds, playedAt
+                ));
                 rank++;
             }
 
             if (rows.isEmpty()) {
                 rows.add("Még nincs rögzített eredmény a toplistában.");
             }
-            infoLabel.setText("Legjobb elért pontszámok (adatbázisból frissítve)");
+            infoLabel.setText("Legjobb elért pontszámok (game_records)");
         } catch (SQLException e) {
             e.printStackTrace();
             rows.add("Nem sikerült betölteni a toplistát az adatbázisból.");
