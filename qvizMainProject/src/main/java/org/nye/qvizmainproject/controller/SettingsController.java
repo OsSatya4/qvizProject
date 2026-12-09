@@ -13,6 +13,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
 import javafx.stage.Stage;
+import org.nye.qvizmainproject.logic.ThemeManager;
 import org.nye.qvizmainproject.model.Settings;
 
 import java.io.IOException;
@@ -45,6 +46,13 @@ public class SettingsController {
         difficultyComboBox.setValue(CURRENT_SETTINGS.getDifficulty());
         volumeSlider.setValue(CURRENT_SETTINGS.getSoundVolume());
         darkModeCheckBox.setSelected(CURRENT_SETTINGS.isDarkModeEnabled());
+
+        darkModeCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            CURRENT_SETTINGS.setDarkModeEnabled(newVal);
+            if (darkModeCheckBox.getScene() != null) {
+                ThemeManager.applyTheme(darkModeCheckBox.getScene());
+            }
+        });
     }
 
     @FXML
@@ -53,6 +61,9 @@ public class SettingsController {
         CURRENT_SETTINGS.setNumberOfQuestions(questionCountSpinner.getValue());
         CURRENT_SETTINGS.setSoundVolume(volumeSlider.getValue());
         CURRENT_SETTINGS.setDarkModeEnabled(darkModeCheckBox.isSelected());
+
+        Scene scene = ((Node) event.getSource()).getScene();
+        ThemeManager.applyTheme(scene);
         statusLabel.setText("Beállítások mentve!");
     }
 
@@ -66,8 +77,10 @@ public class SettingsController {
             }
             Parent root = FXMLLoader.load(resource);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root, 680, 540);
+            ThemeManager.applyTheme(scene);
             stage.setTitle("QVIZ");
-            stage.setScene(new Scene(root, 680, 540));
+            stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
