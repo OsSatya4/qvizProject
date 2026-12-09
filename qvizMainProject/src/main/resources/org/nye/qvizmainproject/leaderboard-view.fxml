@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="16.0" prefWidth="650.0" prefHeight="500.0"
+      style="-fx-background-color: #f4f6f9;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.nye.qvizmainproject.controller.LeaderBoardController">
+    <padding>
+        <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+    </padding>
+
+    <Label text="Toplista" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label fx:id="infoLabel" text="Legjobb elért pontszámok" style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;"/>
+
+    <ListView fx:id="leaderboardListView" VBox.vgrow="ALWAYS" maxWidth="520.0"
+              style="-fx-background-color: white; -fx-border-color: #dcdde1; -fx-background-radius: 6;"/>
+
+    <HBox spacing="12.0" alignment="CENTER">
+        <Button text="Frissítés" onAction="#handleRefresh"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Vissza a főmenübe" onAction="#handleBackToMain"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

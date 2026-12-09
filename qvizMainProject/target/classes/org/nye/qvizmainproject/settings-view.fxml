@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<VBox alignment="TOP_CENTER" spacing="16.0" prefWidth="600.0" prefHeight="500.0"
+      style="-fx-background-color: #f4f6f9;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.nye.qvizmainproject.controller.SettingsController">
+    <padding>
+        <Insets top="25.0" right="40.0" bottom="25.0" left="40.0"/>
+    </padding>
+
+    <Label text="Beállítások" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <GridPane hgap="15.0" vgap="14.0" maxWidth="460.0">
+        <Label text="Nehézség:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="difficultyComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="220.0">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="EASY"/>
+                    <String fx:value="MEDIUM"/>
+                    <String fx:value="HARD"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Kérdések száma:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Spinner fx:id="questionCountSpinner" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="220.0"/>
+
+        <Label text="Hangerő:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Slider fx:id="volumeSlider" min="0.0" max="1.0" value="0.8" showTickMarks="true"
+                GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="220.0"/>
+
+        <Label text="Sötét mód:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <CheckBox fx:id="darkModeCheckBox" text="Engedélyezve" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="12.0" alignment="CENTER">
+        <Button text="Mentés" onAction="#handleSave"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Vissza a főmenübe" onAction="#handleBackToMain"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="" style="-fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+</VBox>

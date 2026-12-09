@@ -1,0 +1,67 @@
+.root,
+.vbox,
+.hbox,
+.border-pane,
+.grid-pane,
+.stack-pane,
+.anchor-pane,
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-base: #1e272e;
+    -fx-background: #1e272e;
+    -fx-background-color: #1e272e;
+    -fx-text-fill: #f5f6fa;
+}
+
+.label,
+.check-box,
+.radio-button {
+    -fx-text-fill: #f5f6fa;
+}
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.combo-box .list-cell,
+.spinner,
+.spinner .text-field,
+.list-view {
+    -fx-background-color: #2f3640;
+    -fx-text-fill: #f5f6fa;
+    -fx-prompt-text-fill: #a4b0be;
+    -fx-border-color: #57606f;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #2f3640;
+    -fx-border-color: #57606f;
+}
+
+.list-cell {
+    -fx-background-color: #2f3640;
+    -fx-text-fill: #f5f6fa;
+}
+
+.list-cell:hover {
+    -fx-background-color: #3d4652;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #3742fa;
+    -fx-text-fill: #ffffff;
+}
+
+.slider .track {
+    -fx-background-color: #485460;
+}
+
+.slider .thumb {
+    -fx-background-color: #f5f6fa;
+}
+
+.progress-bar .track {
+    -fx-background-color: #2f3640;
+}
