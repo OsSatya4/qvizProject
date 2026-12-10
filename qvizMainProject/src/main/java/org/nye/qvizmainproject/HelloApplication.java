@@ -11,8 +11,8 @@ import java.net.URL;
 
 public class HelloApplication extends Application {
 
-    private static final String MAIN_VIEW_FXML = "main-view.fxml";
-    private static final String APP_TITLE = "QVIZ";
+    private static final String MAIN_VIEW_FXML = "login-view.fxml";
+    private static final String APP_TITLE = "QVIZ – Bejelentkezés";
     private static final double DEFAULT_WIDTH = 680.0;
     private static final double DEFAULT_HEIGHT = 540.0;
     private static final double MIN_WIDTH = 520.0;

@@ -32,6 +32,7 @@ public class GameEngine {
     private int correctAnswers;
     private boolean gameOver;
     private Timeline countdown;
+    private Integer gameCategoryId;
     private IntConsumer onTick;
     private Runnable onTimeUp;
     private Runnable onGameOver;
@@ -58,6 +59,11 @@ public class GameEngine {
 
         Collections.shuffle(pool);
         activeQuestions = new ArrayList<>(pool.subList(0, Math.min(pool.size(), MAX_QUESTIONS)));
+
+        boolean mixed = category == null || category.isBlank() || MIXED_CATEGORY.equalsIgnoreCase(category.trim());
+        gameCategoryId = (!mixed && !activeQuestions.isEmpty() && activeQuestions.get(0).getCategoryId() > 0)
+                ? activeQuestions.get(0).getCategoryId()
+                : null;
 
         currentIndex = -1;
         currentQuestion = null;
@@ -115,10 +121,7 @@ public class GameEngine {
         if (currentProfile.getId() <= 0) {
             return false;
         }
-        Integer categoryId = currentQuestion != null && currentQuestion.getCategoryId() > 0
-                ? currentQuestion.getCategoryId()
-                : null;
-        return dbManager.saveGameRecord(currentProfile.getId(), categoryId, currentScore, DEFAULT_TIMER_MODE, timeLimit);
+        return dbManager.saveGameRecord(currentProfile.getId(), gameCategoryId, currentScore, DEFAULT_TIMER_MODE, timeLimit);
     }
 
     private void startTimer() {

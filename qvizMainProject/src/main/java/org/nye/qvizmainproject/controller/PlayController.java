@@ -47,15 +47,8 @@ public class PlayController {
 
     private GameEngine gameEngine;
     private String selectedCategory = GameEngine.MIXED_CATEGORY;
-    private boolean initialized = false;
 
-    @FXML
-    public void initialize() {
-        if (!initialized) {
-            initialized = true;
-            startSession(null, GameEngine.MIXED_CATEGORY);
-        }
-    }
+    // A játékot a MainController indítja el a startSession()-nel, a bejelentkezett profillal.
 
     public void startSession(Profile profile, String category) {
         this.selectedCategory = (category == null || category.isBlank() || "Összes kategória".equalsIgnoreCase(category.trim()))

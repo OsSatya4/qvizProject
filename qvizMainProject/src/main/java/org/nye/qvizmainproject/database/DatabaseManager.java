@@ -1,5 +1,6 @@
 package org.nye.qvizmainproject.database;
 
+import org.nye.qvizmainproject.model.Profile;
 import org.nye.qvizmainproject.model.Question;
 
 import java.sql.*;
@@ -33,6 +34,18 @@ public class DatabaseManager {
 
     private static final String SELECT_HIGH_SCORE_SQL =
             "SELECT COALESCE(MAX(score), 0) AS best_score FROM game_records WHERE profile_id = ?";
+
+    private static final String SELECT_GAMES_PLAYED_SQL =
+            "SELECT COUNT(*) AS games, COALESCE(SUM(score), 0) AS total FROM game_records WHERE profile_id = ?";
+
+    private static final String USERNAME_EXISTS_SQL =
+            "SELECT 1 FROM profiles WHERE username = ?";
+
+    private static final String INSERT_PROFILE_SQL =
+            "INSERT INTO profiles (username, password, is_admin) VALUES (?, ?, 0)";
+
+    private static final String SELECT_PROFILE_BY_LOGIN_SQL =
+            "SELECT id, username, is_admin FROM profiles WHERE username = ? AND password = ?";
 
     public List<Question> getQuestionsByCategory(String categoryName) {
         List<Question> questions = new ArrayList<>();
@@ -138,6 +151,75 @@ public class DatabaseManager {
             e.printStackTrace();
         }
         return 0;
+    }
+
+    // ---------------------------------------------------------------
+    // Profilok (regisztráció, bejelentkezés)
+    // ---------------------------------------------------------------
+
+    public boolean usernameExists(String username) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(USERNAME_EXISTS_SQL)) {
+            stmt.setString(1, username);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    /**
+     * Új profil mentése. A jelszót már hash-elve kell átadni.
+     * @return az új profil id-ja
+     */
+    public int insertProfile(String username, String passwordHash) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(INSERT_PROFILE_SQL, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setString(1, username);
+            stmt.setString(2, passwordHash);
+            stmt.executeUpdate();
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Nem jött vissza az új profil azonosítója.");
+    }
+
+    /**
+     * Profil keresése felhasználónév + jelszó hash alapján.
+     * @return a profil, vagy null ha rossz a név vagy a jelszó
+     */
+    public Profile findProfileByLogin(String username, String passwordHash) throws SQLException {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(SELECT_PROFILE_BY_LOGIN_SQL)) {
+            stmt.setString(1, username);
+            stmt.setString(2, passwordHash);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                Profile profile = new Profile();
+                profile.setId(rs.getInt("id"));
+                profile.setUsername(rs.getString("username"));
+                profile.setAdmin(rs.getBoolean("is_admin"));
+                loadStats(conn, profile);
+                return profile;
+            }
+        }
+    }
+
+    private void loadStats(Connection conn, Profile profile) throws SQLException {
+        profile.setHighScore(getHighScore(profile.getId()));
+        try (PreparedStatement stmt = conn.prepareStatement(SELECT_GAMES_PLAYED_SQL)) {
+            stmt.setInt(1, profile.getId());
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    profile.setTotalGamesPlayed(rs.getInt("games"));
+                    profile.setTotalScore(rs.getInt("total"));
+                }
+            }
+        }
     }
 
     private Question mapQuestion(ResultSet rs) throws SQLException {

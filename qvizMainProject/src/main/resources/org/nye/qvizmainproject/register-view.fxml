@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="18.0" prefWidth="600.0" prefHeight="540.0"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.nye.qvizmainproject.controller.RegisterController">
+    <padding>
+        <Insets top="30.0" right="50.0" bottom="30.0" left="50.0"/>
+    </padding>
+
+    <Label text="QVIZ" style="-fx-font-size: 36px; -fx-font-weight: bold;"/>
+    <Label text="Regisztráció" style="-fx-font-size: 16px;"/>
+
+    <VBox spacing="10.0" maxWidth="320.0">
+        <Label text="Felhasználónév:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="usernameField" promptText="3-20 karakter, ékezet nélkül" prefWidth="320.0"/>
+
+        <Label text="Jelszó:" style="-fx-font-weight: bold;"/>
+        <PasswordField fx:id="passwordField" promptText="Legalább 4 karakter" prefWidth="320.0"/>
+
+        <Label text="Jelszó még egyszer:" style="-fx-font-weight: bold;"/>
+        <PasswordField fx:id="passwordAgainField" promptText="Jelszó újra" prefWidth="320.0"/>
+
+        <Label fx:id="errorLabel" text="" wrapText="true"
+               style="-fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+    </VBox>
+
+    <VBox spacing="10.0" maxWidth="320.0" alignment="CENTER">
+        <Button text="Regisztráció" onAction="#handleRegister" defaultButton="true"
+                prefWidth="320.0" prefHeight="40.0"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+        <HBox alignment="CENTER" spacing="4.0">
+            <Label text="Van már fiókod?"/>
+            <Hyperlink text="Bejelentkezés" onAction="#handleBackToLogin"/>
+        </HBox>
+    </VBox>
+</VBox>

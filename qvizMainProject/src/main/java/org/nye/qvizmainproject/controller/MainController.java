@@ -9,10 +9,14 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.nye.qvizmainproject.database.DatabaseManager;
+import org.nye.qvizmainproject.logic.Session;
 import org.nye.qvizmainproject.logic.ThemeManager;
+import org.nye.qvizmainproject.model.Profile;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,14 +31,47 @@ public class MainController {
     private final DatabaseManager dbManager = new DatabaseManager();
 
     @FXML
-    private ComboBox<String> profileComboBox;
+    private Label usernameLabel;
+
+    @FXML
+    private Label statsLabel;
+
+    @FXML
+    private Button adminButton;
 
     @FXML
     private ComboBox<String> categoryComboBox;
 
     @FXML
     public void initialize() {
+        refreshProfile();
         refreshCategories();
+    }
+
+    private void refreshProfile() {
+        Profile profile = Session.getCurrentProfile();
+        if (profile == null) {
+            usernameLabel.setText("-");
+            statsLabel.setText("");
+        } else {
+            usernameLabel.setText(profile.getUsername() + (profile.isAdmin() ? " (adminisztrátor)" : ""));
+            statsLabel.setText("Legjobb: " + profile.getHighScore() + " pont  |  Játékok: " + profile.getTotalGamesPlayed());
+        }
+        // Az admin felület gombja csak adminnak látszik
+        boolean admin = Session.isAdmin();
+        adminButton.setVisible(admin);
+        adminButton.setManaged(admin);
+    }
+
+    @FXML
+    private void handleLogout(ActionEvent event) {
+        Session.logout();
+        try {
+            ViewNavigator.toLogin((Node) event.getSource());
+        } catch (IOException e) {
+            e.printStackTrace();
+            showInfo("Hiba", "Nem sikerült betölteni a bejelentkezést.");
+        }
     }
 
     public void refreshCategories() {
@@ -69,7 +106,7 @@ public class MainController {
 
             PlayController playController = loader.getController();
             String selectedCategory = categoryComboBox != null ? categoryComboBox.getValue() : null;
-            playController.startSession(null, selectedCategory);
+            playController.startSession(Session.getCurrentProfile(), selectedCategory);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = new Scene(root, 650, 500);
@@ -95,6 +132,10 @@ public class MainController {
 
     @FXML
     private void handleOpenAdmin(ActionEvent event) {
+        if (!Session.isAdmin()) {
+            showInfo("Nincs jogosultság", "Az adminisztrátori felületet csak admin felhasználó nyithatja meg.");
+            return;
+        }
         switchView(event, "admin-view.fxml", "QVIZ – Adminisztrátori felület", 600, 550);
     }
 
